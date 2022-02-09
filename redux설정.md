@@ -153,3 +153,7 @@ export const SliderWrapper = styled.div<{ widthSize: any }>`
 ```
 
 useSelector값을 style Component props의 widthSize로 가져옴
+
+
+
+### react-redux의 connect 사용
