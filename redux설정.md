@@ -1,12 +1,11 @@
-## Redux-react 사용
 
-### 사용한 이유
+## 사용한 이유
 
 - Header Component의 nav 메뉴 버튼을 클릭하면 슬라이더 컴포넌트에서 항목에 맞는 슬라이더 화면 보여주기
 - Header Component와 Slider Component의 관계는 부모관계가 아닌 형제 관계이므로 react props를 쓰기가 어려움
 - 1:1로 Component 연결
 
-### store와 reducer 설정
+## store와 reducer 설정
 
 `store.ts`
 
@@ -62,7 +61,7 @@ export const actionCreators = {
 };
 ```
 
-### Provider 설정
+## Provider 설정
 
 `index.tsx`
 
@@ -84,7 +83,7 @@ ReactDOM.render(
 );
 ```
 
-### useSelector와 useDispatch 적용
+## useSelector와 useDispatch 적용
 
 `Header.tsx`
 
@@ -126,9 +125,9 @@ const Header = () => {
 
 ```tsx
 import { useSelector } from "react-redux";
-import { ProductType, ProductItem } from "types";
+import { ProductType, ProductItem, StateType } from "types";
 const Slider = ({ products }: ProductType) => {
-  const number = useSelector((state: any) => state); // useSelector 선언, redux에서 변경된 상태값을 반환
+  const number = useSelector((state: StateType) => state); // useSelector 선언, redux에서 변경된 상태값을 반환
   return (
     <S.Slider>
       <S.SliderWrapper widthSize={number}>
@@ -143,7 +142,7 @@ const Slider = ({ products }: ProductType) => {
 `Slider.ts`
 
 ```ts
-export const SliderWrapper = styled.div<{ widthSize: any }>`
+export const SliderWrapper = styled.div<{ widthSize: number }>`
   display: flex;
   width: 500vw;
   transition: all 1.5s ease-in-out;
@@ -156,4 +155,50 @@ useSelector값을 style Component props의 widthSize로 가져옴
 
 
 
-### react-redux의 connect 사용
+## react-redux의 connect 적용
+
+`Header.ts`
+```ts
+import React from "react";
+import logo from "assets/img/sneakers.png";
+import search from "assets/img/search.png";
+import * as S from "Style/Header";
+import { useDispatch, connect } from "react-redux";
+import { actionCreators } from "redux/store";
+import { IBtn } from "types";
+const Header = ({ Btn1, Btn2, Btn3, Btn4, Btn5 }: IBtn) => {
+  return (
+         // ...
+          <S.MenuItem onClick={Btn1}>AIR FORCE</S.MenuItem>
+          <S.MenuItem onClick={Btn2}>JORDAN</S.MenuItem>
+          <S.MenuItem onClick={Btn3}>BLAZER</S.MenuItem>
+          <S.MenuItem onClick={Btn4}>CRATER</S.MenuItem>
+          <S.MenuItem onClick={Btn5}>HIPPIE</S.MenuItem>
+        // ...
+  );
+};
+
+export default connect(null, actionCreators)(Header);
+
+```
+
+`Slider.ts`
+
+```ts
+import { useSelector } from "react-redux";
+import { ProductType, ProductItem } from "types";
+const Slider = ({ number, products }: any) => {
+  return (
+    <S.Slider>
+      <S.SliderWrapper widthSize={number}>
+      // style component props로 넘김
+    // ...
+    </S.Slider>
+  )
+}
+
+export default connect((state: StateType, { products }: ProductType) => {
+  return { number: state.number, products };
+}, null)(Slider);
+
+```
