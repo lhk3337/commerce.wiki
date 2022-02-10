@@ -202,4 +202,4 @@ export default connect((state: StateType, { products }: ProductType) => {
 }, null)(Slider);
 ```
 
-> connect에서 { products }: ProductType이 부모 컴포넌트에서 props로 오는 부분인데 이것을 선언하지 않아 에러가 발생
+> connect에서 { products }: ProductType이 부모 컴포넌트에서 props로 넘어 오는 부분인데 이것을 선언하지 않아 에러가 발생
